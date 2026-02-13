@@ -1,0 +1,680 @@
+{
+  "tunnelBackend": {
+    "baseUrl": "https://endpoints-tunnel.vercel.app",
+    "description": "Main tunnel backend that routes requests to appropriate services"
+  },
+  "services": {
+    "userServer": {
+      "baseUrl": "https://user-server-w3n9.vercel.app",
+      "description": "User authentication and management service",
+      "endpoints": {
+        "login": {
+          "path": "/api/users/login",
+          "method": "POST",
+          "description": "User login authentication",
+          "payload": {
+            "email": "string (required) - User email address",
+            "password": "string (required) - User password"
+          },
+          "successResponse": {
+            "success": true,
+            "message": "Login successful",
+            "data": {
+              "user": {
+                "_id": "string - User ID",
+                "firstName": "string - User first name",
+                "lastName": "string - User last name",
+                "email": "string - User email",
+                "createdAt": "string - Account creation date"
+              },
+              "token": "string - JWT authentication token"
+            }
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message (Invalid credentials, User not found, etc.)"
+          }
+        },
+        "signup": {
+          "path": "/api/users/signup",
+          "method": "POST",
+          "description": "User registration",
+          "payload": {
+            "firstName": "string (required) - User first name",
+            "lastName": "string (required) - User last name",
+            "email": "string (required) - User email address",
+            "password": "string (required) - User password (min 6 chars, must contain uppercase, lowercase, number)"
+          },
+          "successResponse": {
+            "success": true,
+            "message": "User created successfully",
+            "data": {
+              "user": {
+                "_id": "string - User ID",
+                "firstName": "string - User first name",
+                "lastName": "string - User last name",
+                "email": "string - User email",
+                "createdAt": "string - Account creation date"
+              }
+            }
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message (Email already exists, Validation failed, etc.)"
+          }
+        },
+        "changePassword": {
+          "path": "/api/users/change-password",
+          "method": "POST",
+          "description": "Change user password (requires authentication)",
+          "payload": {
+            "currentPassword": "string (required) - Current password",
+            "newPassword": "string (required) - New password (min 6 chars, must contain uppercase, lowercase, number)",
+            "confirmPassword": "string (required) - Confirm new password"
+          },
+          "successResponse": {
+            "success": true,
+            "message": "Password changed successfully"
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message (Current password incorrect, Validation failed, etc.)"
+          }
+        }
+      }
+    },
+    "activationServer": {
+      "baseUrl": "https://activate-account.vercel.app",
+      "description": "Account activation and user onboarding service",
+      "endpoints": {
+        "checkActivation": {
+          "path": "/api/activation/check",
+          "method": "POST",
+          "description": "Check if user account is activated",
+          "payload": {
+            "userId": "string (required) - User ID to check activation status"
+          },
+          "successResponse": {
+            "success": true,
+            "accountActivated": "boolean - True if account is activated, false otherwise"
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message (User not found, etc.)"
+          }
+        },
+        "updateActivation": {
+          "path": "/api/activation/update",
+          "method": "POST",
+          "description": "Update user activation status and onboarding data",
+          "payload": {
+            "userId": "string (required) - User ID",
+            "accountActivated": "boolean (required) - Activation status",
+            "aboutUser": "array (optional) - User onboarding responses from questionnaire"
+          },
+          "successResponse": {
+            "success": true,
+            "message": "Activation status updated successfully"
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message (User not found, Update failed, etc.)"
+          }
+        }
+      }
+    },
+    "passwordResetServer": {
+      "baseUrl": "https://user-server-w3n9.vercel.app",
+      "description": "Password reset and recovery service",
+      "endpoints": {
+        "requestPasswordChange": {
+          "path": "/api/password/request-change",
+          "method": "POST",
+          "description": "Request password change email with secure link",
+          "payload": {
+            "email": "string (required) - User email address"
+          },
+          "successResponse": {
+            "success": true,
+            "message": "Password change email sent successfully",
+            "data": {
+              "email": "string - User email",
+              "expiresIn": "string - Expiration time (2 minutes)"
+            }
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message (User not found, etc.)"
+          }
+        },
+        "changePassword": {
+          "path": "/api/password/change",
+          "method": "POST",
+          "description": "Change password using secure link from email",
+          "payload": {
+            "newPassword": "string (required) - New password (min 6 chars, must contain uppercase, lowercase, number)",
+            "changePasswordUuid": "string (required) - UUID from email link"
+          },
+          "successResponse": {
+            "success": true,
+            "message": "Password changed successfully",
+            "data": {
+              "email": "string - User email"
+            }
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message (Invalid or expired link, Validation failed, etc.)"
+          }
+        }
+      }
+    },
+    "documentsHandler": {
+      "baseUrl": "https://documents-handler.vercel.app",
+      "description": "Document upload, storage, and management service",
+      "endpoints": {
+        "uploadDocument": {
+          "path": "/upload",
+          "method": "POST",
+          "description": "Upload document file to storage",
+          "payload": {
+            "userid": "string (required) - User ID",
+            "file": "file (required) - Document file (PDF, DOC, DOCX, JPG, PNG)",
+            "category": "string (required) - Document category (work or school)"
+          },
+          "successResponse": {
+            "success": true,
+            "message": "File uploaded successfully",
+            "documentId": "string - Unique document ID for future reference"
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message (Upload failed, Invalid file type, etc.)"
+          }
+        },
+        "getDocuments": {
+          "path": "/documents",
+          "method": "POST",
+          "description": "Get all documents for a user (metadata only)",
+          "payload": {
+            "userid": "string (required) - User ID"
+          },
+          "successResponse": {
+            "success": true,
+            "documents": [
+              {
+                "documentId": "string - Document ID",
+                "fileName": "string - Original file name",
+                "fileSize": "number - File size in bytes",
+                "fileType": "string - MIME type",
+                "category": "string - Document category (work or school)",
+                "uploadDate": "string - Upload timestamp",
+                "userId": "string - User ID"
+              }
+            ]
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message (User not found, etc.)"
+          }
+        },
+        "downloadDocument": {
+          "path": "/download/:id",
+          "method": "GET",
+          "description": "Download specific document by ID",
+          "parameters": {
+            "id": "string (required) - Document ID"
+          },
+          "successResponse": {
+            "contentType": "string - File MIME type",
+            "body": "binary - File content"
+          },
+          "errorResponse": {
+            "status": 404,
+            "message": "Document not found"
+          }
+        }
+      }
+    },
+    "emailSubscription": {
+      "baseUrl": "https://user-server-w3n9.vercel.app",
+      "description": "Email subscription and newsletter service",
+      "endpoints": {
+        "subscribe": {
+          "path": "/api/subscribers",
+          "method": "POST",
+          "description": "Subscribe email to newsletter and updates",
+          "payload": {
+            "email": "string (required) - Email address to subscribe"
+          },
+          "successResponse": {
+            "success": true,
+            "message": "Successfully subscribed to Emmaus updates",
+            "data": {
+              "subscriber": {
+                "email": "string - Subscribed email",
+                "subscribedAt": "string - Subscription timestamp"
+              }
+            }
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message (Email already subscribed, Invalid email, etc.)"
+          }
+        }
+      }
+    },
+    "educationServer": {
+      "baseUrl": "https://public-source-ochre.vercel.app",
+      "description": "Education programs and courses service",
+      "endpoints": {
+        "getPrograms": {
+          "path": "/api/education",
+          "method": "GET",
+          "description": "Get education programs with filtering and pagination",
+          "parameters": {
+            "page": "number - Page number (0-based)",
+            "size": "number - Items per page",
+            "searchTerm": "string (optional) - Search term",
+            "county": "string (optional) - County filter",
+            "typeOfSchool": "string (optional) - School type filter"
+          },
+          "successResponse": {
+            "success": true,
+            "data": {
+              "programs": ["array - List of education programs"],
+              "pagination": {
+                "currentPage": "number - Current page",
+                "totalPages": "number - Total pages",
+                "totalItems": "number - Total items"
+              }
+            }
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message"
+          }
+        },
+        "getCareers": {
+          "path": "/api/careers",
+          "method": "GET",
+          "description": "Get career jobs with filtering and pagination",
+          "parameters": {
+            "limit": "number - Items per page",
+            "offset": "number - Offset for pagination",
+            "q": "string (optional) - Search term",
+            "municipality": "string (optional) - Municipality filter",
+            "region": "string (optional) - Region filter",
+            "occupation_field": "string (optional) - Occupation field filter",
+            "remote": "boolean (optional) - Remote work filter"
+          },
+          "successResponse": {
+            "success": true,
+            "data": {
+              "jobs": ["array - List of job postings"],
+              "total": "number - Total number of jobs"
+            }
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message"
+          }
+        }
+      }
+    },
+    "savedEducationServer": {
+      "baseUrl": "https://user-server-w3n9.vercel.app",
+      "description": "Saved education programs management service",
+      "endpoints": {
+        "getSavedPrograms": {
+          "path": "/api/saved-educations",
+          "method": "POST",
+          "description": "Get user's saved education programs",
+          "payload": {
+            "userId": "string (required) - User ID"
+          },
+          "successResponse": {
+            "success": true,
+            "data": {
+              "savedEducations": ["array - List of saved education programs"]
+            }
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message"
+          }
+        },
+        "saveProgram": {
+          "path": "/api/saved-educations/save",
+          "method": "POST",
+          "description": "Save an education program for user",
+          "payload": {
+            "userId": "string (required) - User ID",
+            "educationId": "string (required) - Education program ID",
+            "education": "object (required) - Education program data"
+          },
+          "successResponse": {
+            "success": true,
+            "message": "Program saved successfully"
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message"
+          }
+        },
+        "deleteProgram": {
+          "path": "/api/saved-educations/delete",
+          "method": "POST",
+          "description": "Delete a saved education program",
+          "payload": {
+            "userId": "string (required) - User ID",
+            "educationId": "string (required) - Education program ID"
+          },
+          "successResponse": {
+            "success": true,
+            "message": "Program deleted successfully"
+          },
+          "errorResponse": {
+            "success": false,
+            "message": "string - Error message"
+          }
+        }
+      }
+    },
+    "mailingService": {
+      "baseUrl": "https://mailling-service.vercel.app",
+      "description": "Mailing service for sending automated emails",
+      "endpoints": {
+        "newUserEmail": {
+          "path": "/api/mail/new-user",
+          "method": "POST",
+          "description": "Send welcome email to newly registered users",
+          "payload": {
+            "email": "string (required) - The email address of the new user"
+          },
+          "successResponse": {
+            "message": "Welcome email sent successfully"
+          },
+          "errorResponse": {
+            "error": "string - Error message (Email is required, Failed to send welcome email)"
+          }
+        },
+        "newSubscriberEmail": {
+          "path": "/api/mail/new-subscriber",
+          "method": "POST",
+          "description": "Send confirmation email to new subscribers",
+          "payload": {
+            "email": "string (required) - The email address of the new subscriber"
+          },
+          "successResponse": {
+            "message": "Subscription confirmation email sent successfully"
+          },
+          "errorResponse": {
+            "error": "string - Error message (Email is required, Failed to send subscription confirmation email)"
+          }
+        }
+      }
+    }
+  },
+  "routing": {
+    "description": "Tunnel backend routing configuration",
+    "rules": [
+      {
+        "path": "/api/users/*",
+        "target": "userServer",
+        "description": "All user management endpoints"
+      },
+      {
+        "path": "/api/activation/*",
+        "target": "activationServer",
+        "description": "All account activation endpoints"
+      },
+      {
+        "path": "/api/password/*",
+        "target": "passwordResetServer",
+        "description": "All password reset endpoints"
+      },
+      {
+        "path": "/upload",
+        "target": "documentsHandler",
+        "description": "Document upload endpoint"
+      },
+      {
+        "path": "/api/education",
+        "target": "educationServer",
+        "description": "Education programs endpoint"
+      },
+      {
+        "path": "/api/careers",
+        "target": "educationServer",
+        "description": "Career jobs endpoint"
+      },
+      {
+        "path": "/api/saved-educations/*",
+        "target": "savedEducationServer",
+        "description": "Saved education programs endpoints"
+      },
+      {
+        "path": "/api/mail/*",
+        "target": "mailingService",
+        "description": "All mailing service endpoints"
+      }
+    ]
+  },
+  "frontendUsage": {
+    "description": "How to use the tunnel backend in frontend",
+    "example": {
+      "baseUrl": "https://Emmaus-tunnel-backend.vercel.app",
+      "login": "POST /api/users/login",
+      "signup": "POST /api/users/signup",
+      "checkActivation": "POST /api/activation/check",
+      "updateActivation": "POST /api/activation/update",
+      "requestPasswordChange": "POST /api/password/request-change",
+      "changePassword": "POST /api/password/change",
+      "uploadDocument": "POST /upload (file only)",
+      "getEducationPrograms": "GET /api/education",
+      "getCareerJobs": "GET /api/careers",
+      "getSavedEducationPrograms": "POST /api/saved-educations",
+      "saveEducationProgram": "POST /api/saved-educations/save",
+      "deleteSavedEducationProgram": "POST /api/saved-educations/delete",
+      "sendNewUserEmail": "POST /api/mail/new-user",
+      "sendNewSubscriberEmail": "POST /api/mail/new-subscriber"
+    }
+  },
+  "errorHandling": {
+    "commonErrors": {
+      "400": "Bad Request - Invalid payload or missing required fields",
+      "401": "Unauthorized - Invalid or missing authentication",
+      "404": "Not Found - Resource or endpoint not found",
+      "409": "Conflict - Resource already exists (e.g., email already registered)",
+      "422": "Unprocessable Entity - Validation failed",
+      "500": "Internal Server Error - Server-side error"
+    },
+    "tunnelSpecificErrors": {
+      "502": "Bad Gateway - Target service unavailable",
+      "503": "Service Unavailable - Target service temporarily down",
+      "504": "Gateway Timeout - Target service response timeout"
+    }
+  },
+  "authentication": {
+    "description": "Authentication requirements for different endpoints",
+    "publicEndpoints": [
+      "/api/users/login",
+      "/api/users/signup",
+      "/api/password/request-change",
+      "/api/password/change",
+      "/api/mail/new-user",
+      "/api/mail/new-subscriber",
+      "/api/education",
+      "/api/careers"
+    ],
+    "protectedEndpoints": [
+      "/api/users/change-password",
+      "/api/activation/check",
+      "/api/activation/update",
+      "/upload",
+      "/api/saved-educations",
+      "/api/saved-educations/save",
+      "/api/saved-educations/delete"
+    ],
+    "note": "Protected endpoints require user authentication via JWT token or user ID validation"
+  },
+  "documentTypes": {
+    "description": "Supported document types for the document handler",
+    "types": [
+      {
+        "type": "cv_document",
+        "description": "CV/Resume documents",
+        "uiCategory": "work"
+      },
+      {
+        "type": "grades_document", 
+        "description": "Academic transcripts and grades",
+        "uiCategory": "school"
+      },
+      {
+        "type": "chats_document",
+        "description": "Chat logs and communications",
+        "uiCategory": "other"
+      }
+    ],
+    "validation": {
+      "fileSize": "Maximum 10MB",
+      "supportedTypes": ["PDF", "Microsoft Office (.doc, .docx, .xls, .xlsx)", "Images (.jpg, .jpeg, .png, .gif)", "Text files (.txt)"],
+      "dateFormat": "ISO 8601 format",
+      "requiredFields": ["file", "userId", "documentType", "validFrom"],
+      "optionalFields": ["validUntil"]
+    }
+  },
+  "missingEndpoints": {
+    "description": "Endpoints that are currently returning 404 errors and need to be implemented in the tunnel backend",
+    "criticalEndpoints": [
+      {
+        "path": "/api/education",
+        "method": "GET",
+        "description": "Education programs with pagination and filtering",
+        "parameters": {
+          "page": "number - Page number (0-based)",
+          "size": "number - Items per page (default: 20)",
+          "searchTerm": "string (optional) - Search term",
+          "county": "string (optional) - County filter",
+          "typeOfSchool": "string (optional) - School type filter"
+        },
+        "targetService": "https://public-source-ochre.vercel.app/api/education",
+        "example": "/api/education?page=0&size=20"
+      },
+      {
+        "path": "/api/careers",
+        "method": "GET", 
+        "description": "Career jobs with pagination and filtering",
+        "parameters": {
+          "limit": "number - Items per page (default: 20)",
+          "offset": "number - Offset for pagination",
+          "q": "string (optional) - Search term",
+          "municipality": "string (optional) - Municipality filter",
+          "region": "string (optional) - Region filter",
+          "occupation_field": "string (optional) - Occupation field filter",
+          "remote": "boolean (optional) - Remote work filter"
+        },
+        "targetService": "https://public-source-ochre.vercel.app/api/careers",
+        "example": "/api/careers?limit=20&offset=0"
+      },
+      {
+        "path": "/api/saved-educations",
+        "method": "POST",
+        "description": "Get user's saved education programs",
+        "payload": {
+          "userId": "string (required) - User ID"
+        },
+        "targetService": "https://user-server-w3n9.vercel.app/api/saved-educations",
+        "example": "POST /api/saved-educations with {userId: 'user123'}"
+      },
+      {
+        "path": "/api/saved-educations/save",
+        "method": "POST",
+        "description": "Save an education program for user",
+        "payload": {
+          "userId": "string (required) - User ID",
+          "educationId": "string (required) - Education program ID",
+          "education": "object (required) - Education program data"
+        },
+        "targetService": "https://user-server-w3n9.vercel.app/api/saved-educations/save",
+        "example": "POST /api/saved-educations/save"
+      },
+      {
+        "path": "/api/saved-educations/delete",
+        "method": "POST",
+        "description": "Delete a saved education program",
+        "payload": {
+          "userId": "string (required) - User ID",
+          "educationId": "string (required) - Education program ID"
+        },
+        "targetService": "https://user-server-w3n9.vercel.app/api/saved-educations/delete",
+        "example": "POST /api/saved-educations/delete"
+      },
+      {
+        "path": "/upload",
+        "method": "POST",
+        "description": "Upload document file (simplified)",
+        "payload": {
+          "file": "file (required) - Document file (max 10MB)"
+        },
+        "targetService": "https://documents-handler.vercel.app/upload",
+        "example": "POST /upload with FormData",
+        "response": {
+          "success": "boolean - Upload success status",
+          "url": "string - Direct Cloudinary secure URL",
+          "metadata": {
+            "publicId": "string - Cloudinary public ID",
+            "fileName": "string - Original file name",
+            "fileType": "string - File type",
+            "fileSize": "number - File size in bytes",
+            "width": "number - Image width (if applicable)",
+            "height": "number - Image height (if applicable)",
+            "format": "string - File format",
+            "resourceType": "string - image/video/raw",
+            "createdAt": "string - Upload timestamp"
+          }
+        }
+      },
+      {
+        "path": "/api/mail/new-user",
+        "method": "POST",
+        "description": "Send welcome email to newly registered users",
+        "payload": {
+          "email": "string (required) - The email address of the new user"
+        },
+        "targetService": "https://mailling-service.vercel.app/api/mail/new-user",
+        "example": "POST /api/mail/new-user with {email: 'user@example.com'}"
+      },
+      {
+        "path": "/api/mail/new-subscriber",
+        "method": "POST",
+        "description": "Send confirmation email to new subscribers",
+        "payload": {
+          "email": "string (required) - The email address of the new subscriber"
+        },
+        "targetService": "https://mailling-service.vercel.app/api/mail/new-subscriber",
+        "example": "POST /api/mail/new-subscriber with {email: 'subscriber@example.com'}"
+      }
+    ],
+    "implementationNotes": {
+      "routing": "All endpoints should be routed to their respective target services",
+      "cors": "Enable CORS for all endpoints",
+      "errorHandling": "Return proper HTTP status codes and error messages",
+      "logging": "Log all requests and responses for debugging",
+      "validation": "Validate request parameters and payloads",
+      "authentication": "Check authentication for protected endpoints"
+    },
+    "currentErrors": {
+      "404_errors": [
+        "GET /api/education?page=0&size=20",
+        "POST /api/saved-educations",
+        "GET /api/careers?limit=20&offset=0", 
+        "POST /documents",
+        "POST /upload"
+      ],
+      "status": "These endpoints are currently returning 404 - need to be implemented in tunnel backend"
+    }
+  }
+}

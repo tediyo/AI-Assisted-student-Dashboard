@@ -1,0 +1,306 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+.dark body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* Global text color rules: black in light mode, white in dark mode */
+body,
+body * {
+  color: #000000 !important;
+}
+
+.dark body,
+.dark body * {
+  color: #ffffff !important;
+}
+
+/* Ensure Get Notified button text is dark in dark mode, regardless of disabled state */
+.dark .get-notified-btn {
+  color: #000000 !important;
+}
+
+.dark .get-notified-btn * {
+  color: #000000 !important;
+}
+
+.get-notified-btn:disabled {
+  opacity: 1 !important; /* keep text visible */
+}
+
+.get-notified-btn:disabled * {
+  color: #000000 !important;
+}
+
+.dark .get-notified-btn:disabled {
+  color: #000000 !important;
+}
+
+.dark .get-notified-btn:disabled * {
+  color: #000000 !important;
+}
+
+/* Button text color overrides */
+.btn-dark-bg { /* For buttons that are dark in light mode */
+  color: #ffffff !important; /* White text in light mode */
+}
+
+.btn-light-bg { /* For buttons that are light in light mode */
+  color: #000000 !important; /* Black text in light mode */
+}
+
+.dark .btn-dark-bg { /* For buttons that are dark in light mode, but now in dark mode */
+  /* The "Learn More" button is dark in dark mode, so its text should be white */
+  color: #ffffff !important;
+}
+
+.dark .btn-light-bg { /* For buttons that are light in light mode, but now in dark mode */
+  /* The "Get Started" and "Get Notified" buttons should have white text in dark mode */
+  color: #ffffff !important;
+}
+
+/* Ensure links inherit the global text color */
+a,
+a:visited,
+a:hover,
+a:active {
+  color: inherit !important;
+}
+
+/* Placeholder colors for inputs/textareas in both themes */
+::placeholder {
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+.dark ::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom Color Variables */
+:root {
+  --primary-blue: #91D9F9;
+  --primary-purple: #E6C9F1;
+  --primary-blue-dark: #7BC8F0;
+  --primary-purple-dark: #D4B5E8;
+  --primary-blue-light: #B8E5FC;
+  --primary-purple-light: #F0D9F7;
+}
+
+/* Dark mode color variables */
+.dark {
+  --primary-blue: #91D9F9;
+  --primary-purple: #E6C9F1;
+  --primary-blue-dark: #7BC8F0;
+  --primary-purple-dark: #D4B5E8;
+  --primary-blue-light: #B8E5FC;
+  --primary-purple-light: #F0D9F7;
+}
+
+/* Custom utility classes for the new color scheme */
+.bg-primary-blue {
+  background-color: var(--primary-blue);
+}
+
+.bg-primary-purple {
+  background-color: var(--primary-purple);
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+}
+
+.bg-gradient-primary-reverse {
+  background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+}
+
+.text-primary-blue {
+  color: var(--primary-blue-dark);
+}
+
+.text-primary-purple {
+  color: var(--primary-purple-dark);
+}
+
+.border-primary-blue {
+  border-color: var(--primary-blue);
+}
+
+.border-primary-purple {
+  border-color: var(--primary-purple);
+}
+
+.hover\:bg-primary-blue:hover {
+  background-color: var(--primary-blue-dark);
+}
+
+.hover\:bg-primary-purple:hover {
+  background-color: var(--primary-purple-dark);
+}
+
+/* Enhanced animations */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3s ease-in-out infinite;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 2s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Enhanced visual effects */
+.glow-effect {
+  box-shadow: 0 0 20px rgba(145, 217, 249, 0.3);
+}
+
+.glow-effect-purple {
+  box-shadow: 0 0 20px rgba(230, 201, 241, 0.3);
+}
+
+/* Enhanced button styles */
+.btn-gradient {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(145, 217, 249, 0.3);
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(145, 217, 249, 0.4);
+}
+
+/* Enhanced card styles */
+.card-enhanced {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(145, 217, 249, 0.2);
+  transition: all 0.3s ease;
+}
+
+.card-enhanced:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border-color: rgba(145, 217, 249, 0.4);
+}
+
+/* Text gradient effects */
+.text-gradient-primary {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Enhanced animations */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out;
+}
+
+/* Enhanced scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--primary-blue-dark) 0%, var(--primary-purple-dark) 100%);
+  transform: scale(1.1);
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--primary-blue-dark) 0%, var(--primary-purple-dark) 100%);
+}
